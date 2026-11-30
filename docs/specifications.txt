@@ -1,0 +1,81 @@
+# HeartRate App — specyfikacja 
+
+## 1. Cel projektu
+
+HeartRate App umożliwia:
+- odbieranie pomiarów tętna z mocka urządzenia
+- zapisywanie sesji i pomiarów w MongoDB
+- przeglądanie historii, statystyk i wykresów w Angularze oraz .NET MAUI
+- korzystanie z jednego ASP.NET Core Web API przez obie aplikacje
+- obsługę użytkownika czyli logowanie,rejestracja itd
+
+Angular i MAUI udostępniają te same funkcje i ten sam model danych.
+
+## 2. Komponenty systemu
+
+| Komponent | Technologia | Odpowiedzialność |
+| Web | Angular + TypeScript | Interfejs w przeglądarce |
+| Mobile | .NET MAUI | Aplikacja na Androida |
+| API | ASP.NET Core Minimal API | Autoryzacja, przypadki użycia i kontrakt HTTP |
+| Baza danych | MongoDB | Użytkownicy, sesje, pomiary, urządzenia i tokeny |
+| Urządzenie | Mock | Dostarczanie pomiarów tętna |
+
+
+## 3. Wymogi interfejs użytkownika
+
+### 3.1. Konto użytkownika
+
+- rejestracja;
+- logowanie;
+- wylogowanie;
+- utrzymanie sesji użytkownika;
+- docelowo potwierdzenie adresu e-mail i reset hasła.
+
+### 3.2. Ekran startowy
+
+- powitanie zalogowanego użytkownika;
+- średnie tętno z wybranego okresu;
+- dzień z najniższym średnim tętnem;
+- dzień z najwyższym średnim tętnem;
+- przejście do ostatnich sesji.
+
+### 3.3. Kalendarz
+
+- dni zawierające pomiary są oznaczone czerwoną kropką;
+- wybranie dnia pokazuje średnie, minimalne i maksymalne tętno;
+- wybranie dnia pokazuje listę sesji z tego dnia;
+- wybranie sesji pokazuje wykres wszystkich jej pomiarów;
+- użytkownik może zaznaczyć zakres wykresu i policzyć statystyki tylko dla tego zakresu.
+
+
+## 4. ASP.NET Core Web API
+
+API odpowiada za:
+
+- rejestrację, logowanie i autoryzację użytkownika;
+- przyjmowanie danych z urządzenia i plików CSV;
+- zapis oraz odczyt sesji i pomiarów;
+- obliczanie statystyk;
+- filtrowanie danych według użytkownika, dnia, sesji i zakresu czasu;
+- generowanie dokumentu OpenAPI.
+
+## 6. Mock urządzenia
+
+Mock urządzenia:
+
+- generuje pomiar BPM z czasem UTC;
+- może przekazać jakość sygnału;
+- uwierzytelnia się własnym sekretem, którego hash jest zapisany w `devices`;
+- wysyła pomiar do API
+- aktualizuje `lastSeenAtUtc` po poprawnym żądaniu.
+- może mieć różne częstotliwości zapisu sygnału, dla treningu co 1 sekundę pomiar
+a dla odpoczynku urządzenie wysyła średnią z 10 sekund
+
+## 7. Wygląd aplikacji
+
+- kolor główny: czarny;
+- kolor dodatkowy: czerwony;
+- kolor akcentowy: biały;
+- logo: litera `H` z motywem serca lub wykresu tętna;
+- układ responsywny, dostosowany do telefonu i komputera.
+
