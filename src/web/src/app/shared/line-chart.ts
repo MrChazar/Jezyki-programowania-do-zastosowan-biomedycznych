@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { chartGeometry, ChartPoint, ChartRange } from './chart-geometry';
 
 type Handle = 0 | 1;
-
+// WHOLE FILE MADE WITH AI 
 @Component({
   selector: 'app-line-chart',
   templateUrl: './line-chart.html',

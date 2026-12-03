@@ -1,3 +1,4 @@
+// WHOLE FILE MADE WITH AI 
 export const earliestDate = '1900-01-01';
 export const latestDate = '9998-12-31';
 

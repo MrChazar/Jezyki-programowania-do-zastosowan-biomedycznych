@@ -3,6 +3,7 @@ export interface ChartPoint {
   value: number | null;
 }
 
+ // WHOLE FILE MADE WITH AI 
 export type ChartRange = readonly [start: number, end: number];
 
 export function chartGeometry(points: readonly ChartPoint[], fill = false) {

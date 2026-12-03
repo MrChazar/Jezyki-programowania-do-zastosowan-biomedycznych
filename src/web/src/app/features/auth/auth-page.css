@@ -1,7 +1,11 @@
+
+/* MADE WITH AI  */
+
+
 .auth {
   display: grid;
   grid-template-columns: 40.55% minmax(0, 1fr);
-  min-height: 100dvh;
+  min-height: 100dvh; 
   background: var(--surface);
 }
 

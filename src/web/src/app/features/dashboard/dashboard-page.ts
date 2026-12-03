@@ -64,6 +64,8 @@ export class DashboardPage {
     },
   });
 
+
+  // MADE WITH AI
   protected readonly recent = rxResource({
     params: () => ({ page: this.page(), pageSize: this.allSessions() ? 10 : 2 }),
     stream: ({ params: { page, pageSize } }) =>

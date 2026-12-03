@@ -98,7 +98,8 @@ export class CalendarPage {
       };
     });
   });
-
+  
+  // MADE WITH AI 
   protected readonly day = rxResource({
     params: this.selectedDate,
     stream: ({ params }) =>

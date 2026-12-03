@@ -35,6 +35,8 @@ export class DayMeasurements {
   protected readonly end = computed(() =>
     Math.min(this.start() + measurementsPerPage, this.measurements().length),
   );
+
+  // MADE WITH AI 
   protected readonly rows = computed(() => {
     const timeZone = this.auth.timeZone();
     return this.measurements()
